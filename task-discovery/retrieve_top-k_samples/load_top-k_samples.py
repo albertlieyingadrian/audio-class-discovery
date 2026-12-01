@@ -6,7 +6,7 @@ import pandas as pd
 DATASET = 'your_dataset_name'
 TASK_ID = 'your_task_id'
 
-def ensure_directory_exists(directcdory_path):
+def ensure_directory_exists(directory_path):
     if not os.path.exists(directory_path):
         os.makedirs(directory_path)
 
@@ -49,7 +49,7 @@ def copy_audio_to_dest(csv_file_path, destination_directory):
     for filename in df['filename']:
         audio_filename = extract_filename(filename)
         audio_filepath = os.path.join(AUDIOSET_DATASET_DIR, 'audio_vs_changepoint', DATASET[8:], audio_filename)
-        mfcc_filepath = os.path.join(AUDIOSET_DATASET_DIR, 'mfcc_vs_changepoint', DATASET[8:], audio_filename)
+        mfcc_filepath = os.path.join(AUDIOSET_DATASET_DIR, 'mfcc_vs_changepoint', DATASET[8:], os.path.splitext(audio_filename)[0] + '.png')
 
         shutil.copy(audio_filepath, f"{DATASET}/audio_samples_{TASK_ID}/taskid_{task_id}/{class_id}")
         shutil.copy(mfcc_filepath, f"{DATASET}/image_samples_{TASK_ID}/taskid_{task_id}/{class_id}")
